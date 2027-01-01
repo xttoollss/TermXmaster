@@ -17,8 +17,9 @@ $('#hub').onclick = () => setOpen($('#nodes').inert);
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(console.error);
-  // Stores Blending on the phone now, so it opens offline even if it was never opened before.
-  navigator.serviceWorker.register('../Blending/sw.js').catch(console.error);
+  // Stores both apps on the phone now. Blending then opens offline even if it was never opened before.
+  // Daily Report still needs internet, but shows its own message and Menu link, not a browser error.
+  for (const app of ['Blending', 'Daily-Report-termX']) navigator.serviceWorker.register(`../${app}/sw.js`).catch(console.error);
 }
 
 $('#out').onclick = async () => {
