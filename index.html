@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#dcebef" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b1a22" media="(prefers-color-scheme:dark)">
+<title>TermX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="auth" hidden>
+<h1>TermX</h1>
+<input id="user" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" minlength="6" required>
+<button class="main">Log in</button>
+<p id="msg" role="status"></p>
+</form>
+<main id="menu" hidden>
+<h1>TermX</h1>
+<a class="main" href="../Daily-Report-termX/">Daily Report</a>
+<a class="main" href="../Blending/">Naphtha Blending</a>
+<button id="out">Log out</button>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
