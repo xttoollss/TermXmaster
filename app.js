@@ -15,6 +15,15 @@ const setOpen = open => {
 setOpen(location.hash === '#open');
 $('#hub').onclick = () => setOpen($('#nodes').inert);
 
+let noteTimer;
+$('#nodes').onclick = e => {
+  const soon = e.target.closest('.soon');
+  if (!soon) return;
+  $('#note').textContent = soon.querySelector('span').textContent + ' is coming soon';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { $('#note').textContent = ''; }, 2500);
+};
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(console.error);
   // Stores both apps on the phone now. Blending then opens offline even if it was never opened before.
