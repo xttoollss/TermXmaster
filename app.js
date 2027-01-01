@@ -15,6 +15,15 @@ const setOpen = open => {
 setOpen(location.hash === '#open');
 $('#hub').onclick = () => setOpen($('#nodes').inert);
 
+// Same format as the Daily Report clock.
+const tick = () => {
+  const now = new Date();
+  $('#clock b').textContent = now.toTimeString().slice(0, 5);
+  $('#clock span').textContent = now.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+};
+tick();
+setInterval(tick, 5000);
+
 let noteTimer;
 $('#nodes').onclick = e => {
   const soon = e.target.closest('.soon');
