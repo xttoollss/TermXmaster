@@ -6,10 +6,26 @@ const show = menu => { $('#auth').hidden = menu; $('#menu').hidden = !menu; };
 const loggedIn = () => !!localStorage.getItem(SESSION_KEY);
 let auth;
 
+// The open state lives in the address, so Back and the "Menu" links return to an open mind map.
+const setOpen = open => {
+  $('#hub').setAttribute('aria-expanded', open);
+  $('#nodes').inert = !open;
+  history.replaceState(null, '', open ? '#open' : location.pathname);
+};
+setOpen(location.hash === '#open');
+$('#hub').onclick = () => setOpen($('#nodes').inert);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(console.error);
+  // Stores Blending on the phone now, so it opens offline even if it was never opened before.
+  navigator.serviceWorker.register('../Blending/sw.js').catch(console.error);
+}
+
 $('#out').onclick = async () => {
   // On weak signal signOut can hang or fail and keep the session, so always clear it from this phone.
   await Promise.race([auth?.signOut({ scope: 'local' }), new Promise(done => setTimeout(done, 3000))]);
   localStorage.removeItem(SESSION_KEY);
+  setOpen(false);
   location.reload();
 };
 
