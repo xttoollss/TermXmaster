@@ -36,13 +36,14 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(console.error);
   // Stores the other apps on the phone now. Blending then opens offline even if it was never opened before.
   // Daily Report still needs internet, but shows its own message and Menu link, not a browser error.
-  for (const app of ['Blending', 'Daily-Report-termX', 'Routine-Checklist']) navigator.serviceWorker.register(`../${app}/sw.js`).catch(console.error);
+  for (const app of ['Blending', 'Daily-Report-termX', 'Routine-Checklist', 'Shift-Calendar']) navigator.serviceWorker.register(`../${app}/sw.js`).catch(console.error);
 }
 
 $('#out').onclick = async () => {
   // On weak signal signOut can hang or fail and keep the session, so always clear it from this phone.
   await Promise.race([auth?.signOut({ scope: 'local' }), new Promise(done => setTimeout(done, 3000))]);
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem('shift1'); // the roster copy of Shift Calendar, only for members
   setOpen(false);
   location.reload();
 };
